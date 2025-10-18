@@ -1,0 +1,432 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Painel Administrativo</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 0;
+            padding: 0;
+            background: #181c20;
+            min-height: 100vh;
+            color: #e6eaf0;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        .header {
+            background: #22272e;
+            padding: 24px 32px;
+            border-radius: 12px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.18);
+            margin-bottom: 24px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .header h1 {
+            margin: 0;
+            color: #e6eaf0;
+            font-weight: 700;
+        }
+
+        .nav-tabs {
+            display: flex;
+            background: #23272f;
+            padding: 10px;
+            border-radius: 10px;
+            margin-bottom: 24px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.12);
+        }
+
+        .nav-tab {
+            padding: 10px 24px;
+            color: #b2bac6;
+            text-decoration: none;
+            border-radius: 5px;
+            margin-right: 10px;
+            transition: background 0.2s, color 0.2s;
+        }
+
+        .nav-tab.active {
+            background: #1d9bf0;
+            color: #fff;
+        }
+
+        .nav-tab:hover {
+            background: #22303c;
+            color: #fff;
+        }
+
+        .content-card {
+            background: #23272f;
+            border-radius: 10px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.12);
+            padding: 24px;
+            margin-bottom: 24px;
+        }
+
+        .data-table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        .data-table th, .data-table td {
+            padding: 12px;
+            text-align: left;
+            border-bottom: 1px solid #2d333b;
+        }
+
+        .data-table th {
+            background: #20242a;
+            color: #e6eaf0;
+            font-weight: 600;
+        }
+
+        .data-table tr {
+            background: #23272f;
+        }
+
+        .data-table tr:hover {
+            background: #1a1e23;
+        }
+
+        .button {
+            display: inline-block;
+            padding: 8px 18px;
+            border-radius: 5px;
+            text-decoration: none;
+            font-weight: 500;
+            cursor: pointer;
+            border: none;
+            margin: 0 4px;
+            transition: background 0.2s, color 0.2s;
+        }
+
+        .button-primary {
+            background: #1d9bf0;
+            color: #fff;
+        }
+
+        .button-success {
+            background: #00ba7c;
+            color: #fff;
+        }
+
+        .button-danger {
+            background: #e0245e;
+            color: #fff;
+        }
+
+        .button-primary:hover, .button-success:hover, .button-danger:hover {
+            filter: brightness(1.1);
+        }
+
+        .form-group label {
+            color: #b2bac6;
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 8px;
+            border: 1px solid #2d333b;
+            border-radius: 4px;
+            background: #181c20;
+            color: #e6eaf0;
+        }
+
+        .alert {
+            padding: 15px;
+            border-radius: 5px;
+            margin-bottom: 20px;
+        }
+
+        .alert-success {
+            background: #1a7f37;
+            color: #d2ffd2;
+            border: 1px solid #00ba7c;
+        }
+
+        .alert-error {
+            background: #3a1a1a;
+            color: #ffd2d2;
+            border: 1px solid #e0245e;
+        }
+
+        @media (max-width: 768px) {
+            .nav-tabs {
+                flex-direction: column;
+            }
+            .nav-tab {
+                margin-bottom: 5px;
+            }
+            .container {
+                padding: 8px;
+            }
+        }
+    </style>
+            
+    </style>
+</head>
+<body>
+    <nav style="display:flex; gap:18px; justify-content:center; margin:18px 0 0 0;">
+        <a href="/" style="color:#3498db; text-decoration:none; font-weight:600;">Home</a>
+        <a href="/clientes/" style="color:#3498db; text-decoration:none; font-weight:600;">Clientes</a>
+        <a href="/consultas-avancadas/" style="color:#3498db; text-decoration:none; font-weight:600;">Consultas</a>
+    <a href="/painel/" style="color:#3498db; text-decoration:none; font-weight:600;">Admin</a>
+    </nav>
+    <div class="container">
+        {% if messages %}
+            {% for message in messages %}
+                <div class="alert {% if message.tags %}alert-{{ message.tags }}{% endif %}" style="margin-bottom: 20px;">
+                    {{ message }}
+                </div>
+            {% endfor %}
+        {% endif %}
+        
+        <div class="header">
+            <h1>Painel Administrativo</h1>
+            <a href="{% url 'home' %}" class="button button-primary">Voltar para Home</a>
+        </div>
+
+        <div class="nav-tabs">
+            <a href="{% url 'admin_dashboard' %}?tab=clients" class="nav-tab {% if active_tab == 'clients' %}active{% endif %}">Clientes</a>
+            <a href="{% url 'admin_dashboard' %}?tab=products" class="nav-tab {% if active_tab == 'products' %}active{% endif %}">Produtos</a>
+            <a href="{% url 'admin_dashboard' %}?tab=orders" class="nav-tab {% if active_tab == 'orders' %}active{% endif %}">Pedidos</a>
+        </div>
+
+        {% if messages %}
+        {% for message in messages %}
+        <div class="alert alert-{{ message.tags }}">
+            {{ message }}
+        </div>
+        {% endfor %}
+        {% endif %}
+
+        <div class="content-card">
+            {% if active_tab == 'clients' %}
+                <h2 style="display:flex; justify-content:space-between; align-items:center;">
+                    <span>Clientes</span>
+                    <a href="{% url 'admin_client_add' %}" class="button button-success" style="background:#2ecc71; color:white;">Adicionar Cliente</a>
+                </h2>
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>Nome</th>
+                            <th>Email</th>
+                            <th>Telefone</th>
+                            <th>Ações</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for client in clients %}
+                        <tr>
+                            <td>{{ client.name }}</td>
+                            <td>{{ client.email }}</td>
+                            <td>{{ client.phone|default:"-" }}</td>
+                            <td>
+                                <a href="{% url 'admin_client_edit' client.id %}" class="button button-primary">Editar</a>
+                                <a href="{% url 'admin_client_delete' client.id %}" class="button button-danger">Excluir</a>
+                            </td>
+                        </tr>
+                        {% empty %}
+                        <tr><td colspan="4">Nenhum cliente cadastrado.</td></tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            {% endif %}
+
+            {% if active_tab == 'products' %}
+
+                <h2>Gerenciar Produtos</h2>
+                {% if editing_product %}
+                    <form method="post" action="{% url 'admin_product_edit' editing_product.id %}" enctype="multipart/form-data">
+                        {% csrf_token %}
+                        <div class="form-group">
+                            <label for="name">Nome do Produto</label>
+                            <input type="text" id="name" name="name" class="form-control" value="{{ editing_product.name }}" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="price">Preço</label>
+                            <input type="number" id="price" name="price" step="0.01" class="form-control" value="{{ editing_product.price }}" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="stock">Estoque</label>
+                            <input type="number" id="stock" name="stock" class="form-control" value="{{ editing_product.stock }}" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="image">Imagem</label>
+                            <input type="file" id="image" name="image" class="form-control">
+                        </div>
+                        <button type="submit" class="button button-success">Atualizar Produto</button>
+                        <a href="{% url 'admin_dashboard' %}?tab=products" class="button button-primary">Cancelar Edição</a>
+                    </form>
+                {% else %}
+                    <form method="post" action="{% url 'admin_product_add' %}" enctype="multipart/form-data">
+                        {% csrf_token %}
+                        <div class="form-group">
+                            <label for="name">Nome do Produto</label>
+                            <input type="text" id="name" name="name" class="form-control" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="price">Preço</label>
+                            <input type="number" id="price" name="price" step="0.01" class="form-control" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="stock">Estoque</label>
+                            <input type="number" id="stock" name="stock" class="form-control" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="image">Imagem</label>
+                            <input type="file" id="image" name="image" class="form-control">
+                        </div>
+                        <button type="submit" class="button button-success">Adicionar Produto</button>
+                    </form>
+                {% endif %}
+
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>Nome</th>
+                            <th>Preço</th>
+                            <th>Estoque</th>
+                            <th>Ações</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for product in products %}
+                        <tr>
+                            <td>{{ product.name }}</td>
+                            <td>R$ {{ product.price }}</td>
+                            <td>{{ product.stock }}</td>
+                            <td>
+                                <a href="{% url 'admin_product_edit' product.id %}" class="button button-primary">Editar</a>
+                                <a href="{% url 'admin_product_delete' product.id %}" class="button button-danger">Excluir</a>
+                            </td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            {% endif %}
+
+            {% if active_tab == 'orders' %}
+
+                <h2>Gerenciar Pedidos</h2>
+                {% if editing_order %}
+                    <form method="post" action="{% url 'admin_order_edit' editing_order.id %}">
+                        {% csrf_token %}
+                        <div class="form-group">
+                            <label for="customer_name">Nome do Cliente</label>
+                            <input type="text" id="customer_name" name="customer_name" class="form-control" value="{{ editing_order.customer_name }}" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="status">Status</label>
+                            <select id="status" name="status" class="form-control" required>
+                                <option value="pending" {% if editing_order.status == 'pending' %}selected{% endif %}>Pendente</option>
+                                <option value="delivered" {% if editing_order.status == 'delivered' %}selected{% endif %}>Entregue</option>
+                                <option value="cancelled" {% if editing_order.status == 'cancelled' %}selected{% endif %}>Cancelado</option>
+                            </select>
+                        </div>
+                        <!-- Não permite editar produtos do pedido por simplicidade -->
+                        <button type="submit" class="button button-success">Atualizar Pedido</button>
+                        <a href="{% url 'admin_dashboard' %}?tab=orders" class="button button-primary">Cancelar Edição</a>
+                    </form>
+                {% else %}
+                    <form method="post" action="{% url 'admin_order_add' %}">
+                        {% csrf_token %}
+                        <div class="form-group">
+                            <label for="customer_name">Nome do Cliente</label>
+                            <input type="text" id="customer_name" name="customer_name" class="form-control" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="status">Status</label>
+                            <select id="status" name="status" class="form-control" required>
+                                <option value="pending">Pendente</option>
+                                <option value="delivered">Entregue</option>
+                                <option value="cancelled">Cancelado</option>
+                            </select>
+                        </div>
+                        <div id="products-container">
+                            <h3>Produtos</h3>
+                            <div class="product-item">
+                                <div class="form-group">
+                                    <label>Produto</label>
+                                    <select name="product_ids[]" class="form-control" required>
+                                        {% for product in all_products %}
+                                        <option value="{{ product.id }}">{{ product.name }} - R$ {{ product.price }}</option>
+                                        {% endfor %}
+                                    </select>
+                                </div>
+                                <div class="form-group">
+                                    <label>Quantidade</label>
+                                    <input type="number" name="quantities[]" class="form-control" value="1" min="1" required>
+                                </div>
+                            </div>
+                        </div>
+                        <button type="button" class="button button-primary" onclick="addProductField()">+ Adicionar Produto</button>
+                        <button type="submit" class="button button-success">Criar Pedido</button>
+                    </form>
+                {% endif %}
+
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>Cliente</th>
+                            <th>Total</th>
+                            <th>Status</th>
+                            <th>Ações</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for order in orders %}
+                        <tr>
+                            <td>{{ order.customer_name }}</td>
+                            <td>R$ {{ order.total_amount }}</td>
+                            <td>
+                                <span class="status-badge status-{{ order.status }}">
+                                    {{ order.get_status_display }}
+                                </span>
+                            </td>
+                            <td>
+                                <a href="{% url 'admin_order_edit' order.id %}" class="button button-primary">Editar</a>
+                                <a href="{% url 'admin_order_delete' order.id %}" class="button button-danger">Excluir</a>
+                            </td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            {% endif %}
+
+            <script>
+            function addProductField() {
+                const container = document.getElementById('products-container');
+                const newItem = document.createElement('div');
+                newItem.className = 'product-item';
+                newItem.innerHTML = `
+                    <div class="form-group">
+                        <label>Produto</label>
+                        <select name="product_ids[]" class="form-control" required>
+                            {% for product in all_products %}
+                            <option value="{{ product.id }}">{{ product.name }} - R$ {{ product.price }}</option>
+                            {% endfor %}
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Quantidade</label>
+                        <input type="number" name="quantities[]" class="form-control" value="1" min="1" required>
+                    </div>
+                `;
+                container.appendChild(newItem);
+            }
+            </script>
+        </div>
+    </div>
+</body>
+</html>

@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sistema de Gestão</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 0;
+            padding: 0;
+            background: #181c20;
+            min-height: 100vh;
+            color: #e6eaf0;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        .header {
+            text-align: center;
+            padding: 50px 0;
+            color: #e6eaf0;
+        }
+
+        .header h1 {
+            margin: 0;
+            font-size: 2.5em;
+            margin-bottom: 10px;
+            font-weight: 700;
+        }
+
+        .header p {
+            font-size: 1.2em;
+            color: #b2bac6;
+            margin: 0;
+        }
+
+        .menu-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+            padding: 20px;
+        }
+
+        .menu-item {
+            background: #23272f;
+            border-radius: 10px;
+            padding: 30px;
+            text-align: center;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.18);
+            text-decoration: none;
+            color: #e6eaf0;
+        }
+
+        .menu-item:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 6px 18px rgba(0, 0, 0, 0.22);
+            background: #1a1e23;
+        }
+
+        .menu-item i {
+            font-size: 3em;
+            margin-bottom: 15px;
+            color: #3498db;
+        }
+
+        .menu-item h2 {
+            margin: 0;
+            margin-bottom: 10px;
+            color: #2c3e50;
+        }
+
+        .menu-item p {
+            margin: 0;
+            color: #7f8c8d;
+            font-size: 0.9em;
+        }
+
+        @media (max-width: 768px) {
+            .menu-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .header {
+                padding: 30px 0;
+            }
+
+            .header h1 {
+                font-size: 2em;
+            }
+        }
+
+        /* Ícones usando emojis */
+        .emoji-icon {
+            font-size: 3em;
+            margin-bottom: 15px;
+            display: block;
+        }
+    </style>
+</head>
+<body>
+    <nav style="display:flex; gap:18px; justify-content:center; margin:18px 0 0 0;">
+        <a href="/" style="color:#3498db; text-decoration:none; font-weight:600;">Home</a>
+        <a href="/clientes/" style="color:#3498db; text-decoration:none; font-weight:600;">Clientes</a>
+        <a href="/consultas-avancadas/" style="color:#3498db; text-decoration:none; font-weight:600;">Consultas</a>
+    <a href="/painel/" style="color:#3498db; text-decoration:none; font-weight:600;">Admin</a>
+    </nav>
+    <div class="container">
+        <header class="header">
+            <h1>Sistema de Gestão</h1>
+            <p>Bem-vindo ao seu painel de controle</p>
+        </header>
+        <div class="menu-grid">
+            <a href="{% url 'clients_list' %}" class="menu-item">
+                <span class="emoji-icon">👥</span>
+                <h2>Clientes</h2>
+                <p>Gerencie seus clientes cadastrados</p>
+            </a>
+            <a href="{% url 'advanced_queries' %}" class="menu-item">
+                <span class="emoji-icon">📊</span>
+                <h2>Consultas Avançadas</h2>
+                <p>Visualize relatórios e análises detalhadas</p>
+            </a>
+            <a href="{% url 'admin_dashboard' %}" class="menu-item">
+                <span class="emoji-icon">⚙️</span>
+                <h2>Administração</h2>
+                <p>Acesse o painel administrativo</p>
+            </a>
+        </div>
+    </div>
+</body>
+</html>

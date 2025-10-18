@@ -1,14 +1,98 @@
 <!DOCTYPE html>
 <html lang="pt">
-  <head>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Clientes Ativos</title>
-  </head>
-  <body>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #181c20;
+            color: #e6eaf0;
+            margin: 0;
+            padding: 0;
+        }
+
+        h1 {
+            color: #e6eaf0;
+            text-align: center;
+            padding: 24px 0 12px 0;
+            border-bottom: 2px solid #1d9bf0;
+            margin-bottom: 30px;
+            font-weight: 700;
+        }
+
+        .clients-list {
+            list-style: none;
+            padding: 0;
+        }
+
+        .client-item {
+            background: #23272f;
+            padding: 15px 20px;
+            margin-bottom: 10px;
+            border-radius: 7px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.14);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: background 0.2s, transform 0.2s;
+        }
+
+        .client-item:hover {
+            transform: translateX(5px);
+            background: #1a1e23;
+        }
+
+        .client-name {
+            color: #e6eaf0;
+            font-weight: bold;
+        }
+
+        .client-email {
+            color: #b2bac6;
+        }
+
+        @media (max-width: 600px) {
+            body {
+                padding: 10px;
+            }
+
+            .client-item {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+
+            .client-email {
+                margin-top: 5px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <nav style="display:flex; gap:18px; justify-content:center; margin:18px 0 0 0;">
+        <a href="/" style="color:#3498db; text-decoration:none; font-weight:600;">Home</a>
+        <a href="/clientes/" style="color:#3498db; text-decoration:none; font-weight:600;">Clientes</a>
+        <a href="/consultas-avancadas/" style="color:#3498db; text-decoration:none; font-weight:600;">Consultas</a>
+    <a href="/painel/" style="color:#3498db; text-decoration:none; font-weight:600;">Admin</a>
+    </nav>
     <h1>Lista de Clientes</h1>
-    <ul>
-      {% for client in clients %}
-      <li>{{ client.name }} - {{ client.email }}</li>
-      {% endfor %}
+    <div style="display:flex; justify-content:flex-end; margin-bottom:18px;">
+    <a href="{% url 'admin_client_add' %}" class="button button-success" style="background:#2ecc71; color:white; padding:8px 16px; border-radius:5px; text-decoration:none; font-weight:500;">Adicionar Cliente</a>
+    </div>
+    <ul class="clients-list">
+        {% for client in clients %}
+        <li class="client-item">
+            <span class="client-name">{{ client.name }}</span>
+            <span class="client-email">{{ client.email }}</span>
+            <span>
+                <a href="{% url 'admin_client_edit' client.id %}" class="button button-primary" style="background:#3498db; color:white; padding:6px 12px; border-radius:4px; text-decoration:none; font-size:0.95em; margin-right:6px;">Editar</a>
+                <a href="{% url 'admin_client_delete' client.id %}" class="button button-danger" style="background:#e74c3c; color:white; padding:6px 12px; border-radius:4px; text-decoration:none; font-size:0.95em;">Excluir</a>
+            </span>
+        </li>
+        {% empty %}
+        <li class="client-item empty">Nenhum cliente cadastrado.</li>
+        {% endfor %}
     </ul>
-  </body>
+</body>
 </html>

@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Adicionar Cliente</title>
+    <style>
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background: #181c20; margin: 0; color: #e6eaf0; }
+        .container { max-width: 500px; margin: 40px auto; background: #23272f; border-radius: 12px; box-shadow: 0 2px 12px rgba(0,0,0,0.18); padding: 32px; }
+        h1 { text-align: center; color: #e6eaf0; font-weight: 700; }
+        .form-group { margin-bottom: 18px; }
+        .form-group label { display: block; margin-bottom: 6px; color: #b2bac6; }
+        .form-control { width: 100%; padding: 8px; border: 1px solid #2d333b; border-radius: 4px; background: #181c20; color: #e6eaf0; }
+        .button { padding: 10px 20px; border-radius: 5px; border: none; font-weight: 500; cursor: pointer; margin: 0 4px; transition: background 0.2s, color 0.2s; }
+        .button-success { background: #00ba7c; color: #fff; }
+        .button-primary { background: #1d9bf0; color: #fff; }
+        .button-success:hover, .button-primary:hover { filter: brightness(1.1); }
+        .alert { padding: 12px; border-radius: 5px; margin-bottom: 20px; }
+        .alert-success { background: #1a7f37; color: #d2ffd2; border: 1px solid #00ba7c; }
+        .alert-error { background: #3a1a1a; color: #ffd2d2; border: 1px solid #e0245e; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Adicionar Cliente</h1>
+        {% if messages %}
+            {% for message in messages %}
+                <div class="alert {% if message.tags %}alert-{{ message.tags }}{% endif %}">{{ message }}</div>
+            {% endfor %}
+        {% endif %}
+        <form method="post">
+            {% csrf_token %}
+            <div class="form-group">
+                <label for="name">Nome</label>
+                <input type="text" id="name" name="name" class="form-control" required>
+            </div>
+            <div class="form-group">
+                <label for="email">Email</label>
+                <input type="email" id="email" name="email" class="form-control" required>
+            </div>
+            <div class="form-group">
+                <label for="phone">Telefone</label>
+                <input type="text" id="phone" name="phone" class="form-control">
+            </div>
+            <button type="submit" class="button button-success">Adicionar Cliente</button>
+            <a href="{% url 'admin_dashboard' %}?tab=clients" class="button button-primary">Voltar para Painel</a>
+        </form>
+    </div>
+</body>
+</html>
